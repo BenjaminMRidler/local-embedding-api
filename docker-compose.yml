@@ -1,0 +1,26 @@
+services:
+  embedding:
+    build: .
+    image: local-embedding-api:latest
+    container_name: local_embedding_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      EMBEDDING_PRESET: ${EMBEDDING_PRESET:-multilingual-e5-small}
+      EMBEDDING_DEVICE: ${EMBEDDING_DEVICE:-cpu}
+      EMBEDDING_REQUIRE_AUTH: ${EMBEDDING_REQUIRE_AUTH:-false}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_HMAC_SECRET: ${EMBEDDING_HMAC_SECRET:-}
+      EMBEDDING_USE_SIGNED_AUTH: ${EMBEDDING_USE_SIGNED_AUTH:-false}
+    volumes:
+      - embedding_models:/app/models
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+
+volumes:
+  embedding_models:

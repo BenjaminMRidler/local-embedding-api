@@ -1,0 +1,109 @@
+version: 1
+
+defaults:
+  device: cpu
+  cache_dir: /app/models
+  normalize_embeddings: true
+  batch_size: 32
+
+presets:
+  multilingual-e5-small:
+    description: Fast multilingual default; best CPU throughput for high-volume VPS use
+    hf_id: intfloat/multilingual-e5-small
+    dimensions: 384
+    cpu_tier: friendly
+    min_ram_gb: 2
+    license: MIT
+    mteb:
+      benchmark: MMTEB multilingual aggregate
+      sts: null
+    load: {}
+    encode:
+      normalize_embeddings: true
+      batch_size: 32
+
+  multilingual-e5-large-instruct:
+    description: Stronger STS among mid-size open models; slower on CPU than e5-small
+    hf_id: intfloat/multilingual-e5-large-instruct
+    dimensions: 1024
+    cpu_tier: viable
+    min_ram_gb: 4
+    license: MIT
+    mteb:
+      benchmark: MMTEB multilingual aggregate
+      sts: 76.8
+    load: {}
+    encode:
+      normalize_embeddings: true
+      batch_size: 16
+
+  qwen3-embedding-0.6b:1024:
+    description: Strong STS at 0.6B parameters; full 1024-dim Matryoshka output
+    hf_id: Qwen/Qwen3-Embedding-0.6B
+    dimensions: 1024
+    cpu_tier: slow
+    min_ram_gb: 4
+    license: Apache-2.0
+    mteb:
+      benchmark: MMTEB multilingual aggregate
+      sts: 76.2
+    mrl:
+      min: 32
+      max: 1024
+    min_sentence_transformers: "2.7.0"
+    min_transformers: "4.51.0"
+    load:
+      truncate_dim: 1024
+      tokenizer_kwargs:
+        padding_side: left
+    encode:
+      normalize_embeddings: true
+      batch_size: 8
+    input_roles:
+      query:
+        prompt_name: query
+      document: {}
+
+  qwen3-embedding-0.6b:32:
+    description: Qwen3 MRL at 32 dimensions; smaller vectors, similar inference cost to 1024 preset
+    hf_id: Qwen/Qwen3-Embedding-0.6B
+    dimensions: 32
+    cpu_tier: slow
+    min_ram_gb: 4
+    license: Apache-2.0
+    mteb:
+      benchmark: MMTEB multilingual aggregate
+      sts: 76.2
+      note: Leaderboard STS at full dimension; 32-dim quality varies
+    mrl:
+      min: 32
+      max: 1024
+    min_sentence_transformers: "2.7.0"
+    min_transformers: "4.51.0"
+    load:
+      truncate_dim: 32
+      tokenizer_kwargs:
+        padding_side: left
+    encode:
+      normalize_embeddings: true
+      batch_size: 8
+    input_roles:
+      query:
+        prompt_name: query
+      document: {}
+
+  bge-m3:
+    description: Widely used multilingual baseline; hybrid dense/sparse/multi-vector capable
+    hf_id: BAAI/bge-m3
+    dimensions: 1024
+    cpu_tier: viable
+    min_ram_gb: 4
+    license: MIT
+    mteb:
+      benchmark: MMTEB multilingual aggregate
+      sts: 74.5
+    load:
+      trust_remote_code: true
+    encode:
+      normalize_embeddings: true
+      batch_size: 16

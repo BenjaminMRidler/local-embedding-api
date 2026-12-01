@@ -92,6 +92,62 @@ presets:
         prompt_name: query
       document: {}
 
+  qwen3-embedding-0.6b:128:
+    description: Qwen3 MRL at 128 dimensions; smaller vectors, similar inference cost to 1024 preset
+    hf_id: Qwen/Qwen3-Embedding-0.6B
+    dimensions: 128
+    cpu_tier: slow
+    min_ram_gb: 4
+    license: Apache-2.0
+    mteb:
+      benchmark: MMTEB multilingual aggregate
+      sts: 76.2
+      note: Leaderboard STS at full dimension; 128-dim quality varies
+    mrl:
+      min: 32
+      max: 1024
+    min_sentence_transformers: "2.7.0"
+    min_transformers: "4.51.0"
+    load:
+      truncate_dim: 128
+      tokenizer_kwargs:
+        padding_side: left
+    encode:
+      normalize_embeddings: true
+      batch_size: 8
+    input_roles:
+      query:
+        prompt_name: query
+      document: {}
+
+  qwen3-embedding-0.6b:256:
+    description: Qwen3 MRL at 256 dimensions; smaller vectors, similar inference cost to 1024 preset
+    hf_id: Qwen/Qwen3-Embedding-0.6B
+    dimensions: 256
+    cpu_tier: slow
+    min_ram_gb: 4
+    license: Apache-2.0
+    mteb:
+      benchmark: MMTEB multilingual aggregate
+      sts: 76.2
+      note: Leaderboard STS at full dimension; 256-dim quality varies
+    mrl:
+      min: 32
+      max: 1024
+    min_sentence_transformers: "2.7.0"
+    min_transformers: "4.51.0"
+    load:
+      truncate_dim: 256
+      tokenizer_kwargs:
+        padding_side: left
+    encode:
+      normalize_embeddings: true
+      batch_size: 8
+    input_roles:
+      query:
+        prompt_name: query
+      document: {}
+
   bge-m3:
     description: Widely used multilingual baseline; hybrid dense/sparse/multi-vector capable
     hf_id: BAAI/bge-m3
